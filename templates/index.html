@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>GHOST_OS :: SECURE ACCESS</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #07090e;
+            --surface: rgba(14, 18, 27, 0.75);
+            --border: rgba(0, 255, 102, 0.25);
+            --primary: #00ff66;
+            --primary-glow: rgba(0, 255, 102, 0.3);
+            --accent: #00e5ff;
+            --danger: #ff0055;
+            --text-main: #f0f4f8;
+            --text-muted: #8a99ad;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        
+        body {
+            background: var(--bg);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background-image: 
+                radial-gradient(circle at 50% 0%, rgba(0, 255, 102, 0.08) 0%, transparent 60%),
+                linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+            background-size: 100% 100%, 30px 30px, 30px 30px;
+        }
+
+        .login-card {
+            background: var(--surface);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 44px 32px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), 0 0 30px var(--primary-glow);
+            text-align: center;
+            max-width: 420px;
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .login-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+        }
+
+        .brand-icon {
+            width: 72px;
+            height: 72px;
+            background: rgba(0, 255, 102, 0.1);
+            border: 1px solid var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+            color: var(--primary);
+            font-size: 2rem;
+            box-shadow: 0 0 20px var(--primary-glow);
+        }
+
+        .title {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.4rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: #fff;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 32px;
+        }
+
+        .input-group {
+            position: relative;
+            margin-bottom: 24px;
+        }
+
+        .input-field {
+            width: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 10px;
+            padding: 16px 20px;
+            color: var(--primary);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.1rem;
+            text-align: center;
+            outline: none;
+            transition: all 0.3s ease;
+            letter-spacing: 2px;
+        }
+
+        .input-field:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 15px var(--primary-glow);
+            background: rgba(0, 0, 0, 0.6);
+        }
+
+        .auth-btn {
+            background: linear-gradient(135deg, #00ff66 0%, #00cc52 100%);
+            border: none;
+            border-radius: 10px;
+            color: #000;
+            padding: 16px;
+            width: 100%;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            letter-spacing: 1px;
+            box-shadow: 0 6px 20px rgba(0, 255, 102, 0.3);
+        }
+
+        .auth-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 255, 102, 0.5);
+        }
+
+        .error-message {
+            color: var(--danger);
+            margin-top: 18px;
+            font-size: 0.85rem;
+            font-family: 'JetBrains Mono', monospace;
+            min-height: 24px;
+        }
+
+        /* POPUP SYSTEM */
+        .system-popup {
+            position: fixed; inset: 0;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(8px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+        }
+
+        .popup-card {
+            background: #0d1117;
+            border: 1px solid var(--primary);
+            border-radius: 16px;
+            padding: 32px;
+            max-width: 380px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 0 40px var(--primary-glow);
+        }
+
+        .popup-bar {
+            width: 100%; height: 8dp; height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+
+        .popup-fill {
+            height: 100%; width: 0%;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            transition: width 0.4s ease;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-card">
+        <div class="brand-icon">
+            <i class="fas fa-shield-halved"></i>
+        </div>
+        <div class="title">GHOST_OS ACCESS</div>
+        <div class="subtitle">Enter your Authorized Buyer UID to connect</div>
+
+        <div class="input-group">
+            <input type="text" class="input-field" id="userId" placeholder="ENTER UID" autocomplete="off" onkeydown="if(event.key==='Enter') attemptLogin()">
+        </div>
+
+        <button class="auth-btn" onclick="attemptLogin()">
+            <i class="fas fa-bolt"></i> CONNECT TO SYSTEM
+        </button>
+
+        <div id="loginStatus" class="error-message"></div>
+    </div>
+
+    <div id="systemPopup" class="system-popup">
+        <div class="popup-card">
+            <div style="color:var(--primary); font-family: 'JetBrains Mono', monospace; font-size:1.1rem; font-weight:700;">AUTHENTICATING...</div>
+            <div class="popup-bar"><div class="popup-fill" id="popupFill"></div></div>
+            <div id="popupMsg" style="font-size:0.85rem; color:var(--text-muted); font-family: 'JetBrains Mono', monospace;">CONNECTING SERVER...</div>
+        </div>
+    </div>
+
+    <script>
+        const popup = document.getElementById('systemPopup');
+        const popupFill = document.getElementById('popupFill');
+        const popupMsg = document.getElementById('popupMsg');
+        const loginStatus = document.getElementById('loginStatus');
+
+        if (localStorage.getItem('ghost_uid')) {
+            window.location.href = '/dashboard';
+        }
+
+        async function attemptLogin() {
+            const userId = document.getElementById('userId').value.trim();
+            if (!userId) {
+                loginStatus.innerText = '>_ UID REQUIRED';
+                return;
+            }
+
+            let hwid = "BROWSER_UNSUPPORTED";
+            if (window.AndroidBridge) {
+                hwid = window.AndroidBridge.getHWID();
+            } else {
+                loginStatus.innerText = '[!] ERROR: HARAP GUNAKAN APK ADMIN RESMI!';
+                return;
+            }
+
+            popup.style.display = 'flex';
+            popupFill.style.width = '35%';
+            popupMsg.innerText = 'INITIALIZING SYSTEM HANDSHAKE...';
+
+            try {
+                const res = await fetch('/api/buyer/login', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({ uid: userId, hwid: hwid })
+                });
+
+                const data = await res.json();
+                popupFill.style.width = '100%';
+
+                if (data.status === 'ok') {
+                    popupMsg.innerText = 'ACCESS GRANTED. REDIRECTING...';
+                    localStorage.setItem('ghost_uid', userId);
+                    setTimeout(() => window.location.href = '/dashboard', 800);
+                } else {
+                    popup.style.display = 'none';
+                    loginStatus.innerText = '[!] ACCESS DENIED: ' + data.message;
+                }
+            } catch (e) {
+                popup.style.display = 'none';
+                loginStatus.innerText = '[!] CONNECTION ERROR: ' + e.message;
+            }
+        }
+    </script>
+</body>
+</html>
