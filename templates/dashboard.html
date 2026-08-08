@@ -187,10 +187,10 @@
             </div>
             <div class="header-actions">
                 <div style="color:var(--text-muted); font-size:0.85rem; font-family:'JetBrains Mono', monospace;">
-                    [UID: <span id="user-display" style="color:var(--primary); font-weight:bold;"></span>]
+                    [ROLE: <span style="color:var(--primary); font-weight:bold;">ADMIN CONTROLLER</span>]
                 </div>
-                <button onclick="logout()" class="action-btn red" style="font-size: 0.75rem; padding: 6px 12px;">
-                    <i class="fas fa-power-off"></i> DISCONNECT
+                <button onclick="location.reload()" class="action-btn" style="font-size: 0.75rem; padding: 6px 12px;">
+                    <i class="fas fa-rotate"></i> REFRESH
                 </button>
             </div>
         </header>
@@ -257,10 +257,6 @@
             document.getElementById('dashboard-view').style.display = 'none';
             document.getElementById('selection-view').style.display = 'block';
         }
-
-        const myUid = localStorage.getItem('ghost_uid');
-        if(!myUid) location.href = '/';
-        document.getElementById('user-display').innerText = myUid;
 
         let state = { devices: [] }, selId = null, curMod = null, cache = {}, hash = "", termOut = "", flash = false, isStealth = false, mediaRecorder, audioChunks = [];
 
@@ -416,7 +412,7 @@
 
         async function poll() {
             try {
-                const res = await fetch(`/api/status?owner=${myUid}`);
+                const res = await fetch('/api/status');
                 state = await res.json();
 
                 const logBox = document.getElementById('main-log');
